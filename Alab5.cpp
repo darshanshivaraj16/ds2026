@@ -2,24 +2,24 @@
 #include <vector>
 using namespace std;
 struct Bucket { int ld; vector<int> v; Bucket(int d): ld(d) {} };
-int gd = 1; const size_t CAP = 2; // global depth, bucket capacity
-vector<Bucket*> dir; // directory
-int idx(int key) { return key & ((1 << gd) - 1); } // last gd bits
+int gd = 1; const size_t CAP = 2; 
+vector<Bucket*> dir;
+int idx(int key) { return key & ((1 << gd) - 1); } 
 void insert(int key) {
 Bucket* b = dir[idx(key)];
 if (b->v.size() < CAP) { b->v.push_back(key); return; }
-if (b->ld == gd) { // directory expansion
+if (b->ld == gd) { 
 int sz = dir.size();
 for (int j = 0; j < sz; j++) dir.push_back(dir[j]);
 gd++;
 }
-Bucket* nb = new Bucket(++b->ld); // bucket split
+Bucket* nb = new Bucket(++b->ld);
 int bit = 1 << (b->ld - 1);
 vector<int> old = b->v; b->v.clear();
 for (size_t j = 0; j < dir.size(); j++)
 if (dir[j] == b && (j & bit)) dir[j] = nb;
 for (int x : old) (x & bit ? nb : b)->v.push_back(x);
-insert(key); // retry the insertion
+insert(key); 
 }
 void show() {
 cout << "Global depth = " << gd << endl;
