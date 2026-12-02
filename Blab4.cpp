@@ -14,7 +14,6 @@ for (int i = 0; i < 2 * T; i++)
 c[i] = nullptr;
 }
 };
-// Split a full child node
 void splitChild(BNode* x, int i) {
 BNode* y = x->c[i];
 BNode* z = new BNode(y->leaf);
@@ -34,7 +33,7 @@ x->k[j + 1] = x->k[j];
 x->k[i] = y->k[T - 1];
 x->n++;
 }
-// Insert into a non-full node
+
 void insertNonFull(BNode* x, int key) {
 int i = x->n - 1;
 if (x->leaf) {
@@ -57,7 +56,7 @@ i++;
 insertNonFull(x->c[i], key);
 }
 }
-// Insert a key into the B-Tree
+
 BNode* insert(BNode* root, int key) {
 if (root == nullptr) {
 root = new BNode(true);
@@ -78,7 +77,7 @@ return s;
 insertNonFull(root, key);
 return root;
 }
-// Search for a key in the B-Tree
+
 bool search(BNode* x, int key) {
 if (x == nullptr)
 return false;
@@ -91,10 +90,10 @@ return x->leaf ? false : search(x->c[i], key);
 }
 int main() {
 BNode* root = nullptr;
-// Insert keys into the B-Tree
+
 for (int k : {15, 25, 5, 35, 45, 10, 20})
 root = insert(root, k);
-// Verify successful and unsuccessful searches
+
 for (int q : {20, 22, 5, 50}) {
 cout << "Key " << q
 << (search(root, q) ? " exists" : " not found")
