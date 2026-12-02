@@ -2,16 +2,16 @@
 #include <string>
 using namespace std;
 struct Task { int pr; string name; };
-Task h[100]; int n = 0; // heap array and size
+Task h[100]; int n = 0; 
 void insertTask(int p, string s) {
 int i = n++; h[i] = {p, s};
-while (i > 0 && h[(i-1)/2].pr < h[i].pr) { // sift up
+while (i > 0 && h[(i-1)/2].pr < h[i].pr) {
 swap(h[i], h[(i-1)/2]); i = (i-1)/2;
 }
 }
 Task extractMax() {
 Task top = h[0]; h[0] = h[--n]; int i = 0;
-while (true) { // sift down
+while (true) { 
 int l = 2*i+1, r = l+1, m = i;
 if (l < n && h[l].pr > h[m].pr) m = l;
 if (r < n && h[r].pr > h[m].pr) m = r;
