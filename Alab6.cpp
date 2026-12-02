@@ -2,12 +2,11 @@
 using namespace std;
 int parent[100], rnk[100];
 void makeSet(int n) { for (int i = 0; i < n; i++) { parent[i] = i; rnk[i] = 0; } }
-int find(int x) { return parent[x] == x ? x : parent[x] = find(parent[x]); } // path compressi
-on
+int find(int x) { return parent[x] == x ? x : parent[x] = find(parent[x]); } 
 void unite(int a, int b) {
 a = find(a); b = find(b);
 if (a == b) return;
-if (rnk[a] < rnk[b]) swap(a, b); // union by rank
+if (rnk[a] < rnk[b]) swap(a, b);
 parent[b] = a;
 if (rnk[a] == rnk[b]) rnk[a]++;
 }
